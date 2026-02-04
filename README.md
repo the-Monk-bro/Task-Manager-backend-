@@ -11,6 +11,7 @@ This API is built to provide a simple, secure backend for task management. It al
 Clone the repository in your local machine and run the following commands. Node.js with npm and mongoDB should be installed before running it.
 ```bash
 npm install
+cp .env.example .env
 npm start
 ```
 
