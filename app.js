@@ -6,13 +6,20 @@ const mongoose = require('mongoose')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 const {Task,User}  = require('./schema.js')
+require('dotenv').config()
+
+//Environment variables
+const port = process.env.PORT
+const mongoUri = process.env.MONGO_URI
+const jwtSecret = process.env.JWT_SECRET
+
 
 //Server and database setup
 
-mongoose.connect('mongodb://127.0.0.1:27017/TaskManager-DB')
+mongoose.connect(mongoUri)
     .then(
-        app.listen(5000, ()=>{
-        console.log('Server listening on port 5000...')
+        app.listen(port, ()=>{
+        console.log(`Server listening on port ${port} ...`)
     }))
     .catch((err)=> console.error(err))
 
@@ -50,7 +57,7 @@ app.post('/api/login', async (req,res)=>{
 
     const token = jwt.sign(
         {userId : user._id},
-        "SECRET_KEY",
+        jwtSecret,
         {expiresIn: "1h"}
     )
 
