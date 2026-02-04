@@ -8,7 +8,7 @@ This API is built to provide a simple, secure backend for task management. It al
 - JWT Authentication
 
 ## Run locally
-Clone the repository in your local machine and run the following commands. Node.js and npm should be installed before running it.
+Clone the repository in your local machine and run the following commands. Node.js with npm and mongoDB should be installed before running it.
 ```bash
 npm install
 npm start
